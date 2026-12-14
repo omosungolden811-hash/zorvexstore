@@ -62,7 +62,7 @@ if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET && callback
              display_name = EXCLUDED.display_name,
              avatar_url = EXCLUDED.avatar_url,
              updated_at = NOW()
-           RETURNING id, google_id, email, display_name, avatar_url, created_at`,
+           RETURNING id, google_id, email, display_name, avatar_url, vendor_verified, created_at`,
           [profile.id, email, profile.displayName || "ZORVEX user", profile.photos?.[0]?.value || null]
         );
         return done(null, result.rows[0]);
