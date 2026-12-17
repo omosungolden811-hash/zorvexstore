@@ -13,28 +13,33 @@
 @media(max-width:520px){.shell{padding:0 14px}.topbar{height:70px}.brandmark{width:40px;height:40px}.brandname{font-size:14px}.brandtag{font-size:10px}.topbar>.nav>button{padding:10px;font-size:12px}.hero{padding:22px 19px;border-radius:21px;margin-top:18px}.hero-art{height:180px}.hero h1{font-size:41px}.hero p{font-size:13px}.metrics{gap:7px;margin-bottom:35px}.metric{padding:12px}.metric strong{font-size:18px}.metric span{font-size:10px}.section-head{align-items:stretch;flex-direction:column}.search{width:100%}.product-grid{grid-template-columns:1fr}.product-img,.placeholder{height:205px}.trust{grid-template-columns:1fr}.dash-banner{align-items:flex-start;flex-direction:column}.dash-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.dash-stat{padding:10px}.dash-stat strong{font-size:18px}.dash-stat span{font-size:9px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.listing-row{align-items:flex-start;flex-wrap:wrap}.listing-row .row-actions{width:100%}.footer{flex-direction:column}}
  .owner-link{display:inline-flex;align-items:center;justify-content:center;padding:11px 15px;border-radius:12px;border:1px solid #58427d;background:#211936;color:#eee6ff;text-decoration:none;font-size:13px;font-weight:800}.owner-link:hover{border-color:#8b5cf6;color:white}.hero-owner{margin-top:12px}
 </style>
-</head>
+<style>
+:root{--bg:#090a12;--panel:#111321;--line:#292d43;--muted:#a4abc0;--purple:#8957f5;--cyan:#28c9eb}
+body{background:radial-gradient(ellipse at 80% 0%,#30205255,transparent 34%),#090a12;font-family:Inter,system-ui,sans-serif}
+.shell{max-width:1240px;padding-left:24px;padding-right:24px}
+.topbar{height:76px;border-bottom-color:#ffffff16}.brandmark{border-radius:13px;background:linear-gradient(135deg,#8957f5,#4430a0 65%,#20c7ed);box-shadow:0 0 24px #7545e833}
+.hero{min-height:390px;border:1px solid #34304f;border-radius:23px;background:radial-gradient(ellipse at 85% 25%,#39236b77,transparent 42%),linear-gradient(115deg,#151527,#101a29);box-shadow:0 22px 65px #0005}
+.hero h1{letter-spacing:-2px}.gradient-text{background:linear-gradient(100deg,#fff,#c5b4ff 55%,#6ee7f6);background-clip:text;color:transparent}
+.metric,.trust-card{background:#ffffff04;border:1px solid #292d43;border-radius:14px}
+.product{background:linear-gradient(155deg,#151827,#10121e);border:1px solid #ffffff15;border-radius:15px}
+.product:hover{border-color:#8957f577;transform:translateY(-3px)}
+.search,.field input,.field textarea{background:#101321;border-color:#343950}
+.owner-link{display:inline-flex;align-items:center;padding:11px 15px;border-radius:11px;border:1px solid #51436f;background:#211936;color:#eee6ff;text-decoration:none;font-size:12px;font-weight:800}
+@media(max-width:520px){.shell{padding:0 14px}.hero{border-radius:18px}.product-grid{grid-template-columns:1fr}}
+</style></head>
 <body>
 <div class="shell">
 <header class="topbar">
  <div class="brand" onclick="goStore()"><div class="brandmark">Z</div><div><div class="brandname">ZORVEX STORE</div><div class="brandtag">ROBLOX ITEMS • ACCOUNTS • DEALS</div></div></div>
- <nav class="nav"><a href="#store">Store</a><a href="#why">Why Zorvex</a><a class="owner-link" href="https://github.com/omosungolden811-hash/zorvexstore/edit/main/products.json" target="_blank" rel="noopener">Owner: manage listings ↗</a></nav>
+ <nav class="nav"><a href="#store">Store</a><a href="#why">Why Zorvex</a><a href="#contact">Contact</a></nav>
 </header>
 <main id="store">
- <section class="hero">
-  <div class="hero-copy"><div class="eyebrow">◆ Welcome to Zorvex</div><h1>A better way to<br><span class="gradient-text">level up.</span></h1><p>Explore Roblox items, Blox Fruits stock, game accounts and more. Browse the listings, check the details, and send an order request in a few taps.</p><div class="cta"><button onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Explore stock&nbsp; ↘</button><a class="owner-link hero-owner" href="https://github.com/omosungolden811-hash/zorvexstore/edit/main/products.json" target="_blank" rel="noopener">Owner: manage stock ↗</a></div></div>
-  <div class="hero-art"><div class="orb"></div><div class="hero-glyph">Z</div><div class="floating-tag tag1">✦ Fresh stock</div><div class="floating-tag tag2">⚡ Deals for gamers</div></div>
- </section>
+ <section class="hero"><div class="hero-copy"><div class="eyebrow">◆ THE ZORVEX MARKETPLACE</div><h1>Game smarter.<br><span class="gradient-text">Trade with confidence.</span></h1><p>Discover gaming items, accounts and digital goods in one place. Browse current listings, review product details and contact ZORVEX to place an order.</p><div class="cta"><button onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Explore marketplace →</button><a class="owner-link" href="#why">How it works</a></div></div><div class="hero-art"><div class="orb"></div><div class="hero-glyph">Z</div><div class="floating-tag tag1">✦ Owner-published stock</div><div class="floating-tag tag2">⚡ Digital gaming goods</div></div></section>
  <div class="metrics"><div class="metric"><strong id="metricProducts">0</strong><span>Active listings</span></div><div class="metric"><strong>Owner-led</strong><span>Stock management</span></div><div class="metric"><strong>Review first</strong><span>Order approval</span></div></div>
- <section id="catalog"><div class="section-head"><div><h2>Featured stock</h2><p>Find your next favourite item.</p></div><input id="search" class="search" placeholder="Search stock…" oninput="renderStore()"></div><div id="productGrid" class="product-grid"></div></section>
- <section class="trust" id="why"><div class="trust-card"><div class="ico">✦</div><h3>Clear listings</h3><p>Each product can include a price, category, description and availability.</p></div><div class="trust-card"><div class="ico">◈</div><h3>Owner reviewed</h3><p>Order requests can be checked by the store owner before delivery.</p></div><div class="trust-card"><div class="ico">↗</div><h3>Mobile friendly</h3><p>A responsive layout designed for both phone screens and desktop browsers.</p></div></section>
+ <section id="catalog"><div class="section-head"><div><h2>Explore the marketplace</h2><p>Browse available listings from the ZORVEX store.</p></div><input id="search" class="search" placeholder="Search stock…" oninput="renderStore()"></div><div id="productGrid" class="product-grid"></div></section>
+ <section class="trust" id="why"><div class="trust-card"><div class="ico">◇</div><h3>Clear product details</h3><p>Listings show descriptions, prices and stated availability. Contact us to confirm stock before paying.</p></div><div class="trust-card"><div class="ico">✓</div><h3>One official seller</h3><p>Every listing is published by the ZORVEX owner. Customers cannot create listings or sell through this website.</p></div><div class="trust-card"><div class="ico">↗</div><h3>Direct order support</h3><p>Send an order request and confirm delivery details with the store before making payment.</p></div></section>
 </main>
-<section id="owner-info" class="panel">
- <div class="eyebrow">OWNER-MANAGED MARKETPLACE</div>
- <h2 style="margin-top:8px">Listings published by ZORVEX only</h2>
- <p class="muted">Only the repository owner can change the live product catalogue. Customers can browse listings and contact the store to place an order. No customer account or database is required.</p>
- <a class="owner-link" href="https://github.com/omosungolden811-hash/zorvexstore/edit/main/products.json" target="_blank" rel="noopener">Owner: edit product catalogue ↗</a>
-</section>
+<section id="contact" class="panel"><div class="eyebrow">OFFICIAL STORE SUPPORT</div><h2 style="margin-top:8px">Need help with an order?</h2><p class="muted">Contact ZORVEX to confirm availability, pricing and delivery details before payment. Only the store owner can publish products.</p><a class="owner-link" href="mailto:omosungolden811@gmail.com">Contact ZORVEX support ↗</a></section>
 <footer class="footer"><div><b style="color:white;letter-spacing:1px">ZORVEX STORE</b><div style="margin-top:6px">Made for gamers. Built for the grind.</div></div><div>Owner-published listings • Orders sent directly to ZORVEX</div></footer>
 </div>
 <div id="modalRoot"></div><div id="toastRoot"></div>
