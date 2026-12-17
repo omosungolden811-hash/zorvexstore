@@ -11,70 +11,67 @@
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes shine{0%,65%{transform:translateX(-150%) rotate(35deg)}100%{transform:translateX(150%) rotate(35deg)}}@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @media(max-width:800px){.hero{grid-template-columns:1fr;min-height:0}.hero-art{height:220px;grid-row:1}.orb{width:160px;height:160px}.hero-glyph{font-size:78px}.hero h1{font-size:48px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(3,1fr)}.side button{text-align:center;padding:10px 5px;font-size:12px}.nav a{display:none}.mobile-menu{display:inline-block}.trust{gap:8px}.trust-card{padding:14px}}
 @media(max-width:520px){.shell{padding:0 14px}.topbar{height:70px}.brandmark{width:40px;height:40px}.brandname{font-size:14px}.brandtag{font-size:10px}.topbar>.nav>button{padding:10px;font-size:12px}.hero{padding:22px 19px;border-radius:21px;margin-top:18px}.hero-art{height:180px}.hero h1{font-size:41px}.hero p{font-size:13px}.metrics{gap:7px;margin-bottom:35px}.metric{padding:12px}.metric strong{font-size:18px}.metric span{font-size:10px}.section-head{align-items:stretch;flex-direction:column}.search{width:100%}.product-grid{grid-template-columns:1fr}.product-img,.placeholder{height:205px}.trust{grid-template-columns:1fr}.dash-banner{align-items:flex-start;flex-direction:column}.dash-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.dash-stat{padding:10px}.dash-stat strong{font-size:18px}.dash-stat span{font-size:9px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.listing-row{align-items:flex-start;flex-wrap:wrap}.listing-row .row-actions{width:100%}.footer{flex-direction:column}}
+ .owner-link{display:inline-flex;align-items:center;justify-content:center;padding:11px 15px;border-radius:12px;border:1px solid #58427d;background:#211936;color:#eee6ff;text-decoration:none;font-size:13px;font-weight:800}.owner-link:hover{border-color:#8b5cf6;color:white}.hero-owner{margin-top:12px}
 </style>
 </head>
 <body>
 <div class="shell">
 <header class="topbar">
  <div class="brand" onclick="goStore()"><div class="brandmark">Z</div><div><div class="brandname">ZORVEX STORE</div><div class="brandtag">ROBLOX ITEMS • ACCOUNTS • DEALS</div></div></div>
- <nav class="nav"><a href="#store">Store</a><a href="#why">Why Zorvex</a><button class="ghost" onclick="openDashboard()">Owner dashboard ↗</button></nav>
+ <nav class="nav"><a href="#store">Store</a><a href="#why">Why Zorvex</a><a class="owner-link" href="https://github.com/omosungolden811-hash/zorvexstore/edit/main/products.json" target="_blank" rel="noopener">Owner: manage listings ↗</a></nav>
 </header>
 <main id="store">
  <section class="hero">
-  <div class="hero-copy"><div class="eyebrow">◆ Welcome to Zorvex</div><h1>A better way to<br><span class="gradient-text">level up.</span></h1><p>Explore Roblox items, Blox Fruits stock, game accounts and more. Browse the listings, check the details, and send an order request in a few taps.</p><div class="cta"><button onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Explore stock&nbsp; ↘</button><button class="ghost" onclick="openDashboard()">Manage store</button></div></div>
+  <div class="hero-copy"><div class="eyebrow">◆ Welcome to Zorvex</div><h1>A better way to<br><span class="gradient-text">level up.</span></h1><p>Explore Roblox items, Blox Fruits stock, game accounts and more. Browse the listings, check the details, and send an order request in a few taps.</p><div class="cta"><button onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Explore stock&nbsp; ↘</button><a class="owner-link hero-owner" href="https://github.com/omosungolden811-hash/zorvexstore/edit/main/products.json" target="_blank" rel="noopener">Owner: manage stock ↗</a></div></div>
   <div class="hero-art"><div class="orb"></div><div class="hero-glyph">Z</div><div class="floating-tag tag1">✦ Fresh stock</div><div class="floating-tag tag2">⚡ Deals for gamers</div></div>
  </section>
  <div class="metrics"><div class="metric"><strong id="metricProducts">0</strong><span>Active listings</span></div><div class="metric"><strong>Owner-led</strong><span>Stock management</span></div><div class="metric"><strong>Review first</strong><span>Order approval</span></div></div>
  <section id="catalog"><div class="section-head"><div><h2>Featured stock</h2><p>Find your next favourite item.</p></div><input id="search" class="search" placeholder="Search stock…" oninput="renderStore()"></div><div id="productGrid" class="product-grid"></div></section>
  <section class="trust" id="why"><div class="trust-card"><div class="ico">✦</div><h3>Clear listings</h3><p>Each product can include a price, category, description and availability.</p></div><div class="trust-card"><div class="ico">◈</div><h3>Owner reviewed</h3><p>Order requests can be checked by the store owner before delivery.</p></div><div class="trust-card"><div class="ico">↗</div><h3>Mobile friendly</h3><p>A responsive layout designed for both phone screens and desktop browsers.</p></div></section>
 </main>
-<section id="dashboard" class="panel hide">
- <div class="panel-top"><div><div class="eyebrow">PRIVATE WORKSPACE</div><h2 style="margin-top:7px">Owner dashboard</h2><div class="muted">Manage your listings and review customer order requests.</div></div><button class="ghost" onclick="goStore()">↗ Go to main store</button></div>
- <div class="notice"><b>Setup preview:</b> This version stores demo data in this browser only. It is not yet a public, secure multi-user website. Do not use this preview to collect real payments or receipts. Before launch, connect secure owner login, cloud image storage, a database, and server-side order approval.</div>
- <div class="dash-banner"><div><h3>Welcome back, Owner ✦</h3><p>Your shop, your stock. Keep your listings fresh.</p></div><button onclick="goStore()">View main store ↗</button></div>
- <div class="dash-cards"><div class="dash-stat"><strong id="dashProductCount">0</strong><span>Listings</span></div><div class="dash-stat"><strong id="dashOrderCount">0</strong><span>Orders</span></div><div class="dash-stat"><strong id="dashPendingCount">0</strong><span>Pending</span></div></div>
- <div class="dashboard-layout"><aside class="side"><button id="sideAdd" class="active" onclick="dashTab('add')">＋ Add stock</button><button id="sideListings" onclick="dashTab('listings')">▤ My listings</button><button id="sideOrders" onclick="dashTab('orders')">◷ Orders</button></aside>
- <div class="dash-content">
-  <div id="tabAdd"><h3>Add a product</h3><p class="muted">Upload an image straight from your phone gallery.</p>
-   <form id="productForm"><div class="form-grid">
-    <div class="field"><label for="pname">Product name *</label><input id="pname" required maxlength="80" placeholder="e.g. Permanent Portal"></div>
-    <div class="field"><label for="pprice">Price (₦) *</label><input id="pprice" required type="number" min="0" step="1" placeholder="5000"></div>
-    <div class="field"><label for="pcategory">Category</label><select id="pcategory"><option>Blox Fruits</option><option>Robux</option><option>Game Account</option><option>Game Pass</option><option>Other Roblox Item</option></select></div>
-    <div class="field"><label for="pstock">Quantity available</label><input id="pstock" type="number" min="0" step="1" value="1"></div>
-    <div class="field full"><label for="pdesc">Description</label><textarea id="pdesc" maxlength="1200" placeholder="Add level, inventory, details and conditions…"></textarea></div>
-    <div class="field full"><label for="pimage">Product image from gallery</label><input id="pimage" type="file" accept="image/*"><img id="imagePreview" class="preview hide" alt="Selected product image"><div class="tiny">Preview limit: image up to 2 MB. In the deployed version, images should be stored in cloud storage.</div></div>
-   </div><div class="row-actions"><button type="submit">Publish listing</button><button type="button" class="ghost" onclick="document.getElementById('productForm').reset();clearImage()">Clear form</button></div></form>
-  </div>
-  <div id="tabListings" class="hide"><h3>My listings</h3><p class="muted">Edit stock by removing a listing and adding it again for this demo.</p><div id="listingRows"></div></div>
-  <div id="tabOrders" class="hide"><h3>Order requests</h3><p class="muted">Approve or reject demo requests. This does not verify real payments.</p><div id="orderRows"></div></div>
- </div></div>
+<section id="owner-info" class="panel">
+ <div class="eyebrow">OWNER-MANAGED MARKETPLACE</div>
+ <h2 style="margin-top:8px">Listings published by ZORVEX only</h2>
+ <p class="muted">Only the repository owner can change the live product catalogue. Customers can browse listings and contact the store to place an order. No customer account or database is required.</p>
+ <a class="owner-link" href="https://github.com/omosungolden811-hash/zorvexstore/edit/main/products.json" target="_blank" rel="noopener">Owner: edit product catalogue ↗</a>
 </section>
-<footer class="footer"><div><b style="color:white;letter-spacing:1px">ZORVEX STORE</b><div style="margin-top:6px">Made for gamers. Built for the grind.</div></div><div>Website preview • No real payments processed</div></footer>
+<footer class="footer"><div><b style="color:white;letter-spacing:1px">ZORVEX STORE</b><div style="margin-top:6px">Made for gamers. Built for the grind.</div></div><div>Owner-published listings • Orders sent directly to ZORVEX</div></footer>
 </div>
 <div id="modalRoot"></div><div id="toastRoot"></div>
 <script>
-const PK='zorvex_products_v2',OK='zorvex_orders_v2';let chosenImage='';
-function read(key){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return []}}
-function save(key,val){try{localStorage.setItem(key,JSON.stringify(val));return true}catch(e){toast('Browser storage is full. Try a smaller image.');return false}}
-function products(){return read(PK)}function orders(){return read(OK)}
+const CATALOG_URL='./products.json';
+let catalogue=[];
 function esc(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function ngn(v){return '₦'+Number(v||0).toLocaleString('en-NG')}
-function toast(msg){const root=document.getElementById('toastRoot');root.innerHTML='<div class="toast">'+esc(msg)+'</div>';setTimeout(()=>root.innerHTML='',2600)}
-function renderStore(){let q=(document.getElementById('search').value||'').toLowerCase();let ps=products().filter(p=>(p.name+' '+p.category+' '+p.desc).toLowerCase().includes(q));document.getElementById('metricProducts').textContent=products().length;document.getElementById('productGrid').innerHTML=ps.length?ps.map((p,i)=>`<article class="product" style="animation-delay:${Math.min(i,8)*.05}s">${p.image?`<img class="product-img" src="${p.image}" alt="${esc(p.name)}">`:'<div class="placeholder">✦</div>'}<div class="product-body"><span class="chip">${esc(p.category)}</span><h3>${esc(p.name)}</h3><div class="description">${esc(p.desc||'No description added yet.')}</div><div class="price-row"><div class="price">${ngn(p.price)}</div><div class="stock">${p.stock>0?esc(p.stock)+' available':'Out of stock'}</div></div><div class="product-actions"><button ${p.stock<=0?'disabled':''} onclick="orderProduct('${p.id}')">View & order →</button></div></div></article>`).join(''):'<div class="empty">✦<h3>No stock listed yet</h3><p>Owner, open your dashboard and publish your first item.</p><button onclick="openDashboard()">Open owner dashboard</button></div>';syncStats()}
-function openDashboard(){document.getElementById('dashboard').classList.remove('hide');document.getElementById('dashboard').scrollIntoView({behavior:'smooth',block:'start'});renderDashboard()}
-function goStore(){document.getElementById('dashboard').classList.add('hide');document.getElementById('store').scrollIntoView({behavior:'smooth'});renderStore()}
-function dashTab(t){for(const id of ['Add','Listings','Orders']){document.getElementById('tab'+id).classList.toggle('hide',id.toLowerCase()!==t);document.getElementById('side'+id).classList.toggle('active',id.toLowerCase()===t)}if(t==='listings')renderListings();if(t==='orders')renderOrders()}
-function syncStats(){document.getElementById('dashProductCount').textContent=products().length;document.getElementById('dashOrderCount').textContent=orders().length;document.getElementById('dashPendingCount').textContent=orders().filter(o=>o.status==='Pending review').length}
-function renderDashboard(){syncStats();renderListings();renderOrders()}
-function clearImage(){chosenImage='';document.getElementById('imagePreview').src='';document.getElementById('imagePreview').classList.add('hide');document.getElementById('pimage').value=''}
-document.getElementById('pimage').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){toast('Please select an image.');return}if(f.size>2*1024*1024){toast('For this preview, choose an image under 2 MB.');e.target.value='';return}const r=new FileReader();r.onload=()=>{chosenImage=r.result;let im=document.getElementById('imagePreview');im.src=chosenImage;im.classList.remove('hide')};r.readAsDataURL(f)});
-document.getElementById('productForm').addEventListener('submit',e=>{e.preventDefault();let ps=products();ps.unshift({id:Date.now().toString(),name:document.getElementById('pname').value.trim(),price:Number(document.getElementById('pprice').value),category:document.getElementById('pcategory').value,stock:Math.max(0,Number(document.getElementById('pstock').value||0)),desc:document.getElementById('pdesc').value.trim(),image:chosenImage});if(save(PK,ps)){e.target.reset();clearImage();renderStore();renderDashboard();toast('Listing published in this browser preview!')}});
-function renderListings(){let ps=products();document.getElementById('listingRows').innerHTML=ps.length?ps.map(p=>`<div class="listing-row">${p.image?`<img src="${p.image}" alt="">`:'<div class="placeholder" style="width:55px;height:55px;font-size:20px;border-radius:10px">✦</div>'}<div class="listing-info"><b>${esc(p.name)}</b><small>${ngn(p.price)} · ${esc(p.category)} · ${p.stock} in stock</small></div><div class="row-actions"><button class="red" onclick="removeProduct('${p.id}')">Remove</button></div></div>`).join(''):'<div class="empty">No listings yet. Add your first product.</div>'}
-function removeProduct(id){if(!confirm('Remove this listing?'))return;save(PK,products().filter(p=>p.id!==id));renderStore();renderDashboard();toast('Listing removed.')}
-function orderProduct(id){let p=products().find(x=>x.id===id);if(!p)return;document.getElementById('modalRoot').innerHTML=`<div class="modal-back" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="ghost modal-close" onclick="closeModal()">✕</button><span class="chip">${esc(p.category)}</span><h2 style="margin-top:14px">${esc(p.name)}</h2><p class="muted">${esc(p.desc||'No description provided.')}</p><h2>${ngn(p.price)}</h2><div class="notice">Demo checkout only. This preview does not accept money or securely deliver receipt images. Do not transfer payment using this local demo.</div><form id="orderForm"><div class="field"><label>Your display name / game username *</label><input id="buyerName" required maxlength="80" placeholder="Your username"></div><div class="field"><label>Contact method (optional)</label><input id="buyerContact" maxlength="100" placeholder="Discord username, for example"></div><div class="field"><label>Extra details (optional)</label><textarea id="buyerMessage" maxlength="500" placeholder="Any details for the seller?"></textarea></div><button type="submit">Send order request</button></form><p class="tiny">The order request is stored only in this browser preview. It is not sent to the store owner online.</p></div></div>`;document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefault();let os=orders();os.unshift({id:Date.now().toString(),productId:p.id,product:p.name,price:p.price,buyer:document.getElementById('buyerName').value.trim(),contact:document.getElementById('buyerContact').value.trim(),message:document.getElementById('buyerMessage').value.trim(),status:'Pending review',created:new Date().toLocaleString()});if(save(OK,os)){closeModal();renderDashboard();toast('Demo order saved on this device.')}})}
-function renderOrders(){let os=orders();document.getElementById('orderRows').innerHTML=os.length?os.map(o=>`<div class="order-row" style="align-items:flex-start;flex-wrap:wrap"><div style="flex:1;min-width:180px"><b>${esc(o.product)}</b><div class="muted">Buyer: ${esc(o.buyer)} · ${ngn(o.price)}<br>Contact: ${esc(o.contact||'Not supplied')}<br>${esc(o.created||'')}<br>${esc(o.message||'')}</div></div><span class="status">${esc(o.status)}</span><div class="row-actions"><button onclick="setOrder('${o.id}','Approved — demo only')">Approve demo</button><button class="red" onclick="setOrder('${o.id}','Rejected')">Reject</button></div></div>`).join(''):'<div class="empty">No order requests yet.</div>';syncStats()}
-function setOrder(id,status){save(OK,orders().map(o=>o.id===id?{...o,status}:o));renderOrders();syncStats();toast('Demo order updated.')}
+function safeImage(v){try{const u=new URL(v,location.href);return ['http:','https:'].includes(u.protocol)?u.href:''}catch(e){return ''}}
+function renderStore(){
+ const q=(document.getElementById('search').value||'').toLowerCase();
+ const ps=catalogue.filter(p=>(p.name+' '+p.category+' '+(p.desc||'')).toLowerCase().includes(q));
+ document.getElementById('metricProducts').textContent=catalogue.length;
+ document.getElementById('productGrid').innerHTML=ps.length?ps.map((p,i)=>{
+  const img=safeImage(p.image||'');
+  return `<article class="product" style="animation-delay:${Math.min(i,8)*.05}s">${img?`<img class="product-img" src="${esc(img)}" alt="${esc(p.name)}" loading="lazy">`:'<div class="placeholder">✦</div>'}<div class="product-body"><span class="chip">${esc(p.category||'Gaming')}</span><h3>${esc(p.name)}</h3><div class="description">${esc(p.desc||'No description added yet.')}</div><div class="price-row"><div class="price">${ngn(p.price)}</div><div class="stock">${Number(p.stock)>0?esc(p.stock)+' available':'Out of stock'}</div></div><div class="product-actions"><button ${Number(p.stock)<=0?'disabled':''} onclick="orderProduct('${esc(p.id)}')">View & order →</button></div></div></article>`
+ }).join(''):'<div class="empty">✦<h3>No matching stock</h3><p>Try another search, or check back later.</p></div>';
+}
+function orderProduct(id){
+ const p=catalogue.find(x=>String(x.id)===String(id)); if(!p)return;
+ document.getElementById('modalRoot').innerHTML=`<div class="modal-back" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="ghost modal-close" onclick="closeModal()">✕</button><span class="chip">${esc(p.category||'Gaming')}</span><h2 style="margin-top:14px">${esc(p.name)}</h2><p class="muted">${esc(p.desc||'No description provided.')}</p><h2>${ngn(p.price)}</h2><form id="orderForm"><div class="field"><label>Your name / game username *</label><input id="buyerName" required maxlength="80" placeholder="Your username"></div><div class="field"><label>Contact method *</label><input id="buyerContact" required maxlength="100" placeholder="WhatsApp or Discord"></div><div class="field"><label>Extra details (optional)</label><textarea id="buyerMessage" maxlength="500" placeholder="Any details for your order?"></textarea></div><button type="submit">Continue to order email</button></form><p class="tiny">Your email app will open with your order details. No order database is used.</p></div></div>`;
+ document.getElementById('orderForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const buyer=document.getElementById('buyerName').value.trim(), contact=document.getElementById('buyerContact').value.trim(), message=document.getElementById('buyerMessage').value.trim();
+  const subject=encodeURIComponent('ZORVEX order request — '+p.name);
+  const body=encodeURIComponent('Hello ZORVEX, I want to order this item.\n\nProduct: '+p.name+'\nPrice: '+ngn(p.price)+'\nName / game username: '+buyer+'\nContact: '+contact+'\nDetails: '+message);
+  location.href='mailto:omosungolden811@gmail.com?subject='+subject+'&body='+body;
+  closeModal();
+ });
+}
 function closeModal(){document.getElementById('modalRoot').innerHTML=''}
-renderStore();syncStats();
+async function initStore(){
+ try{const res=await fetch(CATALOG_URL,{cache:'no-store'});if(!res.ok)throw new Error('Catalogue unavailable');const data=await res.json();catalogue=Array.isArray(data)?data:[]}
+ catch(e){catalogue=[];document.getElementById('productGrid').innerHTML='<div class="empty">The catalogue could not be loaded. Please refresh later.</div>'}
+ renderStore();
+}
+document.getElementById('search').addEventListener('input',renderStore);
+initStore();
 </script>
 </body></html>
