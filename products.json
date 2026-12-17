@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "id": "robux-001",
+    "name": "Robux",
+    "category": "Roblox",
+    "desc": "Choose the Robux amount you want. Rate: ₦1,700 per 100 Robux. Select any amount from 100 to 5,000.",
+    "price": 1700,
+    "stock": 5000,
+    "type": "robux",
+    "unitPrice": 1700,
+    "minAmount": 100,
+    "maxAmount": 5000,
+    "step": 100,
+    "image": ""
+  }
+]
