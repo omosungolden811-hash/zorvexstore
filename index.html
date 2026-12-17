@@ -89,17 +89,25 @@ function renderStore(){
  document.getElementById('metricProducts').textContent=catalogue.length;
  document.getElementById('productGrid').innerHTML=ps.length?ps.map((p,i)=>{
   const img=safeImage(p.image||'');
-  return `<article class="product" style="animation-delay:${Math.min(i,8)*.05}s">${img?`<img class="product-img" src="${esc(img)}" alt="${esc(p.name)}" loading="lazy">`:'<div class="placeholder">✦</div>'}<div class="product-body"><span class="chip">${esc(p.category||'Gaming')}</span><h3>${esc(p.name)}</h3><div class="description">${esc(p.desc||'No description added yet.')}</div><div class="price-row"><div class="price">${ngn(p.price)}</div><div class="stock">${Number(p.stock)>0?esc(p.stock)+' available':'Out of stock'}</div></div><div class="product-actions"><button ${Number(p.stock)<=0?'disabled':''} onclick="orderProduct('${esc(p.id)}')">View & order →</button></div></div></article>`
+  return `<article class="product" style="animation-delay:${Math.min(i,8)*.05}s">${img?`<img class="product-img" src="${esc(img)}" alt="${esc(p.name)}" loading="lazy">`:'<div class="placeholder">✦</div>'}<div class="product-body"><span class="chip">${esc(p.category||'Gaming')}</span><h3>${esc(p.name)}</h3><div class="description">${esc(p.desc||'No description added yet.')}</div><div class="price-row"><div class="price">${p.type==='robux'?ngn(p.unitPrice)+' / 100':ngn(p.price)}</div><div class="stock">${Number(p.stock)>0?(p.type==='robux'?'Up to '+esc(p.maxAmount.toLocaleString('en-NG'))+' Robux':esc(p.stock)+' available'):'Out of stock'}</div></div><div class="product-actions"><button ${Number(p.stock)<=0?'disabled':''} onclick="orderProduct('${esc(p.id)}')">View & order →</button></div></div></article>`
  }).join(''):'<div class="empty">✦<h3>No matching stock</h3><p>Try another search, or check back later.</p></div>';
 }
 function orderProduct(id){
  const p=catalogue.find(x=>String(x.id)===String(id)); if(!p)return;
- document.getElementById('modalRoot').innerHTML=`<div class="modal-back" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="ghost modal-close" onclick="closeModal()">✕</button><span class="chip">${esc(p.category||'Gaming')}</span><h2 style="margin-top:14px">${esc(p.name)}</h2><p class="muted">${esc(p.desc||'No description provided.')}</p><h2>${ngn(p.price)}</h2><form id="orderForm"><div class="field"><label>Your name / game username *</label><input id="buyerName" required maxlength="80" placeholder="Your username"></div><div class="field"><label>Contact method *</label><input id="buyerContact" required maxlength="100" placeholder="WhatsApp or Discord"></div><div class="field"><label>Extra details (optional)</label><textarea id="buyerMessage" maxlength="500" placeholder="Any details for your order?"></textarea></div><button type="submit">Continue to order email</button></form><p class="tiny">Your email app will open with your order details. No order database is used.</p></div></div>`;
+ const isRobux=p.type==='robux';
+ const amountField=isRobux?'<div class="field"><label>Robux amount (100–5,000)</label><select id="robuxAmount">'+Array.from({length:50},(_,i)=>{const n=(i+1)*100;return '<option value="'+n+'">'+n.toLocaleString('en-NG')+' Robux — '+ngn(n/100*p.unitPrice)+'</option>'}).join('')+'</select></div>':'';
+ const initialPrice=isRobux?p.unitPrice: p.price;
+ document.getElementById('modalRoot').innerHTML=`<div class="modal-back" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="ghost modal-close" onclick="closeModal()">✕</button><span class="chip">${esc(p.category||'Gaming')}</span><h2 style="margin-top:14px">${esc(p.name)}</h2><p class="muted">${esc(p.desc||'No description provided.')}</p>${amountField}<h2 id="orderTotal">${isRobux?ngn(initialPrice)+' / 100':ngn(initialPrice)}</h2><form id="orderForm"><div class="field"><label>Your name / game username *</label><input id="buyerName" required maxlength="80" placeholder="Your username"></div><div class="field"><label>Contact method *</label><input id="buyerContact" required maxlength="100" placeholder="WhatsApp or Discord"></div><div class="field"><label>Extra details (optional)</label><textarea id="buyerMessage" maxlength="500" placeholder="Any details for your order?"></textarea></div><button type="submit">Continue to order email</button></form><p class="tiny">Your email app will open with your order details. No order database is used.</p></div></div>`;
+ const amountEl=document.getElementById('robuxAmount');
+ const getAmount=()=>isRobux?Number(amountEl.value):null;
+ const getTotal=()=>isRobux?(getAmount()/100)*Number(p.unitPrice):Number(p.price);
+ if(isRobux) amountEl.addEventListener('change',()=>{document.getElementById('orderTotal').textContent=ngn(getTotal())});
  document.getElementById('orderForm').addEventListener('submit',e=>{
   e.preventDefault();
   const buyer=document.getElementById('buyerName').value.trim(), contact=document.getElementById('buyerContact').value.trim(), message=document.getElementById('buyerMessage').value.trim();
+  const amount=getAmount(), total=getTotal();
   const subject=encodeURIComponent('ZORVEX order request — '+p.name);
-  const body=encodeURIComponent('Hello ZORVEX, I want to order this item.\n\nProduct: '+p.name+'\nPrice: '+ngn(p.price)+'\nName / game username: '+buyer+'\nContact: '+contact+'\nDetails: '+message);
+  const body=encodeURIComponent('Hello ZORVEX, I want to order this item.\\n\\nProduct: '+p.name+(isRobux?'\\nRobux amount: '+amount:'')+'\\nPrice: '+ngn(total)+'\\nName / game username: '+buyer+'\\nContact: '+contact+'\\nDetails: '+message);
   location.href='mailto:omosungolden811@gmail.com?subject='+subject+'&body='+body;
   closeModal();
  });
