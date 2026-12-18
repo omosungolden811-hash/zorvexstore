@@ -60,6 +60,17 @@ button:hover{box-shadow:0 10px 35px #7042d966,0 0 20px #35dfff22}
 @keyframes ambientSweep{0%,100%{background-position:-100% 0}50%{background-position:100% 0}}
 @keyframes heroSweep{0%,70%{background-position:-120% 0}100%{background-position:120% 0}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+/* Distinct collectible-style artwork for every Blox Fruits listing */
+.fruit-art{height:205px;position:relative;display:grid;place-items:center;overflow:hidden;border-bottom:1px solid #ffffff18;isolation:isolate;background:radial-gradient(ellipse at 50% 40%,var(--fruit-glow),transparent 58%),linear-gradient(145deg,var(--fruit-bg),#0b0d19 85%)}
+.fruit-art:before{content:"";position:absolute;width:190px;height:190px;border:1px solid var(--fruit-line);border-radius:50%;box-shadow:0 0 0 18px color-mix(in srgb,var(--fruit-line) 18%,transparent),0 0 45px var(--fruit-glow);transform:rotateX(62deg) rotate(-25deg)}
+.fruit-art:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,#ffffff0d 48%,transparent 70%);background-size:220% 100%;animation:fruitShimmer 7s ease-in-out infinite}
+.fruit-orb{position:relative;z-index:1;width:112px;height:112px;border-radius:34% 66% 58% 42% / 43% 38% 62% 57%;display:grid;place-items:center;font-size:58px;background:radial-gradient(circle at 32% 25%,#ffffffa8,var(--fruit-main) 32%,var(--fruit-deep) 78%);border:1px solid #ffffff70;box-shadow:inset -13px -15px 25px #0007,0 15px 45px var(--fruit-glow),0 0 0 8px #ffffff0b;transform:rotate(-12deg);animation:fruitFloat 5s ease-in-out infinite}
+.fruit-orb span{filter:drop-shadow(0 5px 7px #0008);transform:rotate(12deg)}
+.fruit-art-label{position:absolute;z-index:2;left:15px;bottom:13px;font-size:10px;font-weight:950;letter-spacing:2px;color:#ffffffc9;text-transform:uppercase}
+.fruit-art-rarity{position:absolute;z-index:2;right:13px;top:13px;padding:6px 9px;border-radius:99px;border:1px solid var(--fruit-line);background:#080a14a8;color:#fff;font-size:9px;font-weight:850;letter-spacing:1px}
+@keyframes fruitFloat{0%,100%{translate:0 0;rotate:-12deg}50%{translate:0 -8px;rotate:-7deg}}
+@keyframes fruitShimmer{0%,75%{background-position:-130% 0}100%{background-position:130% 0}}
+@media(prefers-reduced-motion:reduce){.fruit-orb,.fruit-art:after{animation:none!important}}
 </style></head>
 <body>
 <div class="shell">
@@ -83,13 +94,66 @@ let catalogue=[];
 function esc(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function ngn(v){return '₦'+Number(v||0).toLocaleString('en-NG')}
 function safeImage(v){try{const u=new URL(v,location.href);return ['http:','https:'].includes(u.protocol)?u.href:''}catch(e){return ''}}
+function fruitArtwork(p){
+ const n=String(p.name||'Fruit').replace(/^Permanent /i,'');
+ const key=n.toLowerCase();
+ const looks={
+  dough:['🍩','#f5a2c7','#a82f75','#40152f','#ff80bf'],
+  venom:['☠️','#9cff5b','#3caa45','#102b20','#73ff7c'],
+  spirit:['👻','#b6f6ff','#48a8e7','#102d48','#76eaff'],
+  rocket:['🚀','#ff9d68','#e24b39','#421b29','#ff805f'],
+  spin:['🌀','#8cecff','#2389e9','#10264b','#4adfff'],
+  blade:['🗡️','#d8dcff','#7775e9','#24234e','#9b94ff'],
+  spring:['🌀','#b4ff9e','#4cae69','#183d31','#70efaa'],
+  bomb:['💣','#ffbd73','#e66c34','#4c211b','#ff9b55'],
+  smoke:['🌫️','#d9e4ff','#7785c6','#252b52','#aabaff'],
+  spike:['🔺','#ffb1c7','#d34c79','#4b1738','#ff7da8'],
+  flame:['🔥','#ffd27a','#e85a31','#4b1b1a','#ff8b4c'],
+  ice:['❄️','#c8f7ff','#4aafe0','#15344d','#73e5ff'],
+  sand:['🏜️','#ffe1a1','#d59a45','#50341a','#ffd17a'],
+  dark:['🌑','#c6a7ff','#7144b9','#21143d','#a17aff'],
+  eagle:['🦅','#ffe5a3','#c18a32','#3c2917','#ffce68'],
+  diamond:['💎','#b4ffff','#38b9cb','#12384b','#70f4ff'],
+  light:['✨','#fff5a6','#e6ba42','#51401b','#ffe36b'],
+  rubber:['🟣','#e1b4ff','#9d59db','#34174e','#cb8bff'],
+  ghost:['👻','#d4faff','#6bc4d5','#153943','#8ff5ff'],
+  magma:['🌋','#ffb077','#d94a2f','#471b18','#ff7948'],
+  quake:['🌊','#b6c7ff','#586ed2','#1c2453','#8b9dff'],
+  buddha:['☀️','#fff0a1','#d6a33d','#493414','#ffe16b'],
+  love:['💗','#ffc2e2','#d65ba3','#4b1a3c','#ff8acb'],
+  creation:['🪄','#e4c4ff','#985bd7','#32174e','#c08aff'],
+  spider:['🕸️','#ffc0f0','#bd54b0','#431943','#f38be5'],
+  sound:['🎵','#b3eaff','#3d92d2','#17324c','#79d8ff'],
+  phoenix:['🪶','#ffd19a','#dc6638','#4b2018','#ff9b5c'],
+  portal:['🌀','#c4aaff','#7046cf','#24164d','#a17bff'],
+  lightning:['⚡','#fff3a0','#d7a72d','#4b3514','#ffe15a'],
+  pain:['💠','#d2d6ff','#7378d1','#25264f','#a2a8ff'],
+  blizzard:['🌨️','#d5f8ff','#65a9d2','#1c3b51','#9ce9ff'],
+  gravity:['🪐','#d4b8ff','#8057be','#281b49','#b38aff'],
+  mammoth:['🦣','#e4c7a6','#9b7355','#39271e','#caa17d'],
+  't-rex':['🦖','#c3ff9d','#5b9b45','#1c3c24','#9be66f'],
+  shadow:['🌘','#c2a5ff','#6540a9','#1e1536','#9c79ed'],
+  gas:['☁️','#c5ffd9','#58bd92','#163d34','#86edb9'],
+  tiger:['🐯','#ffd28a','#d78336','#482415','#ffb35d'],
+  yeti:['❄️','#dcfaff','#83b9d3','#1d3a4d','#a9e8ff'],
+  magnet:['🧲','#ffb6c5','#d94b68','#4b1b2a','#ff829a'],
+  kitsune:['🦊','#ffd2a2','#df7745','#4b241a','#ffad70'],
+  control:['🔮','#e2c2ff','#8955d3','#2d174e','#c092ff'],
+  dragon:['🐉','#b5ffca','#329d73','#123d31','#75f2ad']
+ };
+ const a=looks[key]||['✦','#d9c5ff','#865ee0','#241942','#9b78ff'];
+ const rarity=/dragon|kitsune|yeti|tiger|gas|control/.test(key)?'MYTHICAL':/venom|spirit|dough|shadow|mammoth|t-rex|portal/.test(key)?'LEGENDARY':'FRUIT ITEM';
+ return '<div class="fruit-art" style="--fruit-main:'+a[1]+';--fruit-deep:'+a[2]+';--fruit-bg:'+a[3]+';--fruit-glow:'+a[4]+'55;--fruit-line:'+a[4]+'77"><span class="fruit-art-rarity">'+rarity+'</span><div class="fruit-orb"><span>'+a[0]+'</span></div><span class="fruit-art-label">ZORVEX • '+esc(n)+'</span></div>';
+}
 function renderStore(){
  const q=(document.getElementById('search').value||'').toLowerCase();
  const ps=catalogue.filter(p=>(p.name+' '+p.category+' '+(p.desc||'')).toLowerCase().includes(q));
  document.getElementById('metricProducts').textContent=catalogue.length;
  document.getElementById('productGrid').innerHTML=ps.length?ps.map((p,i)=>{
   const img=safeImage(p.image||'');
-  return `<article class="product" style="animation-delay:${Math.min(i,8)*.05}s">${img?`<img class="product-img" src="${esc(img)}" alt="${esc(p.name)}" loading="lazy">`:'<div class="placeholder">✦</div>'}<div class="product-body"><span class="chip">${esc(p.category||'Gaming')}</span><h3>${esc(p.name)}</h3><div class="description">${esc(p.desc||'No description added yet.')}</div><div class="price-row"><div class="price">${p.type==='robux'?ngn(p.unitPrice)+' / 100':ngn(p.price)}</div><div class="stock">${Number(p.stock)>0?(p.type==='robux'?'Up to '+esc(p.maxAmount.toLocaleString('en-NG'))+' Robux':esc(p.stock)+' available'):'Out of stock'}</div></div><div class="product-actions"><button ${Number(p.stock)<=0?'disabled':''} onclick="orderProduct('${esc(p.id)}')">View & order →</button></div></div></article>`
+  const isFruit=String(p.category||'').toLowerCase().includes('blox fruits');
+  const art=isFruit?fruitArtwork(p):(img?`<img class="product-img" src="${esc(img)}" alt="${esc(p.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>✦</div>'">`:'<div class="placeholder">✦</div>');
+  return `<article class="product" style="animation-delay:${Math.min(i,8)*.05}s">${art}<div class="product-body"><span class="chip">${esc(p.category||'Gaming')}</span><h3>${esc(p.name)}</h3><div class="description">${esc(p.desc||'No description added yet.')}</div><div class="price-row"><div class="price">${p.type==='robux'?ngn(p.unitPrice)+' / 100':ngn(p.price)}</div><div class="stock">${Number(p.stock)>0?(p.type==='robux'?'Up to '+esc(p.maxAmount.toLocaleString('en-NG'))+' Robux':esc(p.stock)+' available'):'Out of stock'}</div></div><div class="product-actions"><button ${Number(p.stock)<=0?'disabled':''} onclick="orderProduct('${esc(p.id)}')">View & order →</button></div></div></article>`
  }).join(''):'<div class="empty">✦<h3>No matching stock</h3><p>Try another search, or check back later.</p></div>';
 }
 function orderProduct(id){
