@@ -12,5 +12,410 @@
     "maxAmount": 5000,
     "step": 100,
     "image": ""
+  },
+  {
+    "id": "fruit-dough",
+    "name": "Dough Fruit",
+    "category": "Blox Fruits • Physical Fruits",
+    "desc": "Dough Fruit. Price per 1 fruit.",
+    "price": 500,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "fruit-venom",
+    "name": "Venom Fruit",
+    "category": "Blox Fruits • Physical Fruits",
+    "desc": "Venom Fruit. Price per 1 fruit.",
+    "price": 2000,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "fruit-spirit",
+    "name": "Spirit Fruit",
+    "category": "Blox Fruits • Physical Fruits",
+    "desc": "Spirit Fruit. Price per 1 fruit.",
+    "price": 200,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-rocket",
+    "name": "Permanent Rocket",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Rocket fruit. Price calculated at ₦1,400 per 100 Robux (50 Robux).",
+    "price": 700,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-spin",
+    "name": "Permanent Spin",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Spin fruit. Price calculated at ₦1,400 per 100 Robux (75 Robux).",
+    "price": 1050,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-blade",
+    "name": "Permanent Blade",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Blade fruit. Price calculated at ₦1,400 per 100 Robux (100 Robux).",
+    "price": 1400,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-spring",
+    "name": "Permanent Spring",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Spring fruit. Price calculated at ₦1,400 per 100 Robux (180 Robux).",
+    "price": 2520,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-bomb",
+    "name": "Permanent Bomb",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Bomb fruit. Price calculated at ₦1,400 per 100 Robux (220 Robux).",
+    "price": 3080,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-smoke",
+    "name": "Permanent Smoke",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Smoke fruit. Price calculated at ₦1,400 per 100 Robux (250 Robux).",
+    "price": 3500,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-spike",
+    "name": "Permanent Spike",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Spike fruit. Price calculated at ₦1,400 per 100 Robux (380 Robux).",
+    "price": 5320,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-flame",
+    "name": "Permanent Flame",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Flame fruit. Price calculated at ₦1,400 per 100 Robux (550 Robux).",
+    "price": 7700,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-ice",
+    "name": "Permanent Ice",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Ice fruit. Price calculated at ₦1,400 per 100 Robux (750 Robux).",
+    "price": 10500,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-sand",
+    "name": "Permanent Sand",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Sand fruit. Price calculated at ₦1,400 per 100 Robux (850 Robux).",
+    "price": 11900,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-dark",
+    "name": "Permanent Dark",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Dark fruit. Price calculated at ₦1,400 per 100 Robux (950 Robux).",
+    "price": 13300,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-eagle",
+    "name": "Permanent Eagle",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Eagle fruit. Price calculated at ₦1,400 per 100 Robux (975 Robux).",
+    "price": 13650,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-diamond",
+    "name": "Permanent Diamond",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Diamond fruit. Price calculated at ₦1,400 per 100 Robux (1,000 Robux).",
+    "price": 14000,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-light",
+    "name": "Permanent Light",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Light fruit. Price calculated at ₦1,400 per 100 Robux (1,100 Robux).",
+    "price": 15400,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-rubber",
+    "name": "Permanent Rubber",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Rubber fruit. Price calculated at ₦1,400 per 100 Robux (1,200 Robux).",
+    "price": 16800,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-ghost",
+    "name": "Permanent Ghost",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Ghost fruit. Price calculated at ₦1,400 per 100 Robux (1,275 Robux).",
+    "price": 17850,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-magma",
+    "name": "Permanent Magma",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Magma fruit. Price calculated at ₦1,400 per 100 Robux (1,300 Robux).",
+    "price": 18200,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-quake",
+    "name": "Permanent Quake",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Quake fruit. Price calculated at ₦1,400 per 100 Robux (1,500 Robux).",
+    "price": 21000,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-buddha",
+    "name": "Permanent Buddha",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Buddha fruit. Price calculated at ₦1,400 per 100 Robux (1,650 Robux).",
+    "price": 23100,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-love",
+    "name": "Permanent Love",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Love fruit. Price calculated at ₦1,400 per 100 Robux (1,700 Robux).",
+    "price": 23800,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-creation",
+    "name": "Permanent Creation",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Creation fruit. Price calculated at ₦1,400 per 100 Robux (1,750 Robux).",
+    "price": 24500,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-spider",
+    "name": "Permanent Spider",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Spider fruit. Price calculated at ₦1,400 per 100 Robux (1,800 Robux).",
+    "price": 25200,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-sound",
+    "name": "Permanent Sound",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Sound fruit. Price calculated at ₦1,400 per 100 Robux (1,900 Robux).",
+    "price": 26600,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-phoenix",
+    "name": "Permanent Phoenix",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Phoenix fruit. Price calculated at ₦1,400 per 100 Robux (2,000 Robux).",
+    "price": 28000,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-portal",
+    "name": "Permanent Portal",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Portal fruit. Price calculated at ₦1,400 per 100 Robux (2,000 Robux).",
+    "price": 28000,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-lightning",
+    "name": "Permanent Lightning",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Lightning fruit. Price calculated at ₦1,400 per 100 Robux (2,100 Robux).",
+    "price": 29400,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-pain",
+    "name": "Permanent Pain",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Pain fruit. Price calculated at ₦1,400 per 100 Robux (2,200 Robux).",
+    "price": 30800,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-blizzard",
+    "name": "Permanent Blizzard",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Blizzard fruit. Price calculated at ₦1,400 per 100 Robux (2,250 Robux).",
+    "price": 31500,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-gravity",
+    "name": "Permanent Gravity",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Gravity fruit. Price calculated at ₦1,400 per 100 Robux (2,300 Robux).",
+    "price": 32200,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-mammoth",
+    "name": "Permanent Mammoth",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Mammoth fruit. Price calculated at ₦1,400 per 100 Robux (2,350 Robux).",
+    "price": 32900,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-t-rex",
+    "name": "Permanent T-Rex",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent T-Rex fruit. Price calculated at ₦1,400 per 100 Robux (2,350 Robux).",
+    "price": 32900,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-dough",
+    "name": "Permanent Dough",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Dough fruit. Price calculated at ₦1,400 per 100 Robux (2,400 Robux).",
+    "price": 33600,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-shadow",
+    "name": "Permanent Shadow",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Shadow fruit. Price calculated at ₦1,400 per 100 Robux (2,425 Robux).",
+    "price": 33950,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-venom",
+    "name": "Permanent Venom",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Venom fruit. Price calculated at ₦1,400 per 100 Robux (2,450 Robux).",
+    "price": 34300,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-gas",
+    "name": "Permanent Gas",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Gas fruit. Price calculated at ₦1,400 per 100 Robux (2,500 Robux).",
+    "price": 35000,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-spirit",
+    "name": "Permanent Spirit",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Spirit fruit. Price calculated at ₦1,400 per 100 Robux (2,550 Robux).",
+    "price": 35700,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-tiger",
+    "name": "Permanent Tiger",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Tiger fruit. Price calculated at ₦1,400 per 100 Robux (3,000 Robux).",
+    "price": 42000,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-yeti",
+    "name": "Permanent Yeti",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Yeti fruit. Price calculated at ₦1,400 per 100 Robux (3,000 Robux).",
+    "price": 42000,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-magnet",
+    "name": "Permanent Magnet",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Magnet fruit. Price calculated at ₦1,400 per 100 Robux (3,500 Robux).",
+    "price": 49000,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-kitsune",
+    "name": "Permanent Kitsune",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Kitsune fruit. Price calculated at ₦1,400 per 100 Robux (4,000 Robux).",
+    "price": 56000,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-control",
+    "name": "Permanent Control",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Control fruit. Price calculated at ₦1,400 per 100 Robux (4,000 Robux).",
+    "price": 56000,
+    "stock": 1,
+    "image": ""
+  },
+  {
+    "id": "perm-dragon",
+    "name": "Permanent Dragon",
+    "category": "Blox Fruits • Permanent Fruits",
+    "desc": "Permanent Dragon fruit. Price calculated at ₦1,400 per 100 Robux (5,000 Robux).",
+    "price": 70000,
+    "stock": 1,
+    "image": ""
   }
 ]
